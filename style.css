@@ -1,0 +1,122 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Poppins", sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #111827, #1f2937);
+}
+
+.wrapper {
+    text-align: center;
+}
+
+.title {
+    color: #fff;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+.calculator {
+    width: 320px;
+    padding: 20px;
+    border-radius: 20px;
+    background: #1e293b;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+}
+
+#inputBox {
+    width: 100%;
+    padding: 18px;
+    border: none;
+    margin-bottom: 20px;
+    background: #0f172a;
+    color: #fff;
+    font-size: 26px;
+    text-align: right;
+    border-radius: 12px;
+    outline: none;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+}
+
+button {
+    padding: 18px;
+    font-size: 18px;
+    border: none;
+    border-radius: 12px;
+    background: #334155;
+    color: #e2e8f0;
+    cursor: pointer;
+    transition: .2s;
+    font-weight: 500;
+}
+
+button:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+
+.operator {
+    background: #2563eb;
+    color: white;
+}
+
+.operator:hover {
+    background: #1d4ed8;
+}
+
+.equalBtn {
+    background: #16a34a;
+    color: white;
+}
+
+.equalBtn:hover {
+    background: #15803d;
+}
+.clearBtn {
+    background: #dc2626;
+    color: white;
+}
+.clearBtn:hover {
+    background: #b91c1c;
+}
+.backspaceBtn {
+    background: #f59e0b;
+    color: white;
+}
+.backspaceBtn:hover {
+    background: #d97706;
+}
+.zeroBtn {
+    grid-column: span 2;
+}
+.zeroBtn:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+.decimalBtn:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+.decimalBtn {
+    background: #334155;
+    color: #e2e8f0;
+}
+.decimalBtn:hover {
+    background: #475569;
+    transform: translateY(-2px);
+}
+
