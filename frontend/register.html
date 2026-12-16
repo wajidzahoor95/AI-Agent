@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Register - AI Agent</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      .auth-page {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f0f9ff 0%, #f9fafb 100%);
+        padding: var(--spacing-lg);
+      }
+
+      .auth-container {
+        width: 100%;
+        max-width: 450px;
+        background: var(--bg-white);
+        border-radius: 12px;
+        box-shadow: var(--shadow-xl);
+        padding: var(--spacing-3xl);
+        border: 1px solid var(--border-color);
+      }
+
+      .auth-header {
+        text-align: center;
+        margin-bottom: var(--spacing-2xl);
+      }
+
+      .auth-header .logo {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: var(--spacing-sm);
+        font-size: 1.5rem;
+        font-weight: 700;
+        color: var(--primary-color);
+        margin-bottom: var(--spacing-md);
+      }
+
+      .auth-header h2 {
+        margin-bottom: var(--spacing-sm);
+        font-size: 1.875rem;
+      }
+
+      .auth-header p {
+        color: var(--text-gray);
+      }
+
+      .form-group {
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .form-group label {
+        display: block;
+        margin-bottom: var(--spacing-sm);
+        font-weight: 600;
+        color: var(--text-dark);
+        font-size: 0.95rem;
+      }
+
+      .form-group input {
+        width: 100%;
+        padding: var(--spacing-md);
+        border: 1px solid var(--border-color);
+        border-radius: 8px;
+        font-family: inherit;
+        font-size: 1rem;
+        transition: var(--transition);
+      }
+
+      .form-group input:focus {
+        outline: none;
+        border-color: var(--primary-color);
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      }
+
+      .form-group input::placeholder {
+        color: var(--text-light);
+      }
+
+      .password-requirements {
+        margin-top: var(--spacing-sm);
+        padding: var(--spacing-md);
+        background: var(--bg-light);
+        border-radius: 6px;
+        font-size: 0.85rem;
+        color: var(--text-gray);
+      }
+
+      .password-requirements ul {
+        list-style: none;
+        padding: 0;
+      }
+
+      .password-requirements li {
+        padding: var(--spacing-xs) 0;
+      }
+
+      .password-requirements .valid {
+        color: var(--success-color);
+      }
+
+      .password-requirements i {
+        margin-right: var(--spacing-xs);
+      }
+
+      .auth-form .btn-primary {
+        width: 100%;
+        margin-top: var(--spacing-lg);
+      }
+
+      .auth-footer {
+        text-align: center;
+        margin-top: var(--spacing-lg);
+      }
+
+      .auth-footer p {
+        color: var(--text-gray);
+      }
+
+      .auth-footer a {
+        color: var(--primary-color);
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .auth-footer a:hover {
+        text-decoration: underline;
+      }
+
+      .terms {
+        font-size: 0.85rem;
+        color: var(--text-gray);
+        margin-bottom: var(--spacing-lg);
+      }
+
+      .terms a {
+        color: var(--primary-color);
+        text-decoration: none;
+      }
+
+      .terms a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 480px) {
+        .auth-container {
+          padding: var(--spacing-xl);
+        }
+
+        .auth-header h2 {
+          font-size: 1.5rem;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="auth-page">
+      <div class="auth-container">
+        <div class="auth-header">
+          <a href="/" class="logo">
+            <i class="fas fa-robot"></i>
+            <span>AI Agent</span>
+          </a>
+          <h2>Create Account</h2>
+          <p>Join us and start using AI Agent today</p>
+        </div>
+
+        <form class="auth-form" id="registerForm">
+          <div class="form-group">
+            <label for="username">Username</label>
+            <input
+              type="text"
+              id="username"
+              placeholder="Choose your username"
+              minlength="3"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="you@example.com"
+              required
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Create a strong password"
+              minlength="8"
+              required
+            />
+            <div class="password-requirements">
+              <ul>
+                <li id="length-req">
+                  <i class="fas fa-circle"></i> At least 8 characters
+                </li>
+                <li id="upper-req">
+                  <i class="fas fa-circle"></i> At least one uppercase letter
+                </li>
+                <li id="number-req">
+                  <i class="fas fa-circle"></i> At least one number
+                </li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm your password"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn-primary">
+            <i class="fas fa-user-plus"></i>
+            Create Account
+          </button>
+        </form>
+
+        <div class="auth-footer">
+          <p>
+            Already have an account?
+            <a href="login.html">Sign in here</a>
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <script src="/js/register.js"></script>
+  </body>
+</html>

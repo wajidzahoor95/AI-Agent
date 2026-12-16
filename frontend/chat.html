@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chat - AI Agent</title><link rel="stylesheet" href="/css/chat.css">
+</head>
+<body>
+<aside id="side">
+  <strong>AI Agent</strong>
+  <button id="new">New chat</button>
+  <nav id="list"></nav>
+  <p id="user"></p>
+  <button id="logout">Sign out</button>
+</aside>
+<main>
+  <header><button id="menu" aria-label="Show chats">☰</button><h1 id="title">New chat</h1></header>
+  <div id="log" aria-live="polite"></div>
+  <form id="form">
+    <div id="file" hidden><span></span> <button type="button" aria-label="Remove document">✕</button></div>
+    <textarea id="input" rows="2" maxlength="4000" placeholder="Message AI Agent" aria-label="Message"></textarea>
+    <div class="row">
+      <label class="chip">Attach file<input type="file" id="pick" accept=".pdf,.docx,.txt" hidden></label>
+      <label class="chip"><input type="checkbox" id="live"> Live Google data</label>
+      <button id="send">Send</button>
+    </div>
+  </form>
+</main>
+<script src="/vendor/marked.js"></script><script src="/vendor/purify.js"></script><script src="/js/chat.js"></script>
+</body>
+</html>
